@@ -5,6 +5,7 @@ import FavoritesBar from './components/FavoritesBar';
 import HeroWeatherCard from './components/HeroWeatherCard';
 import WeatherMetricsGrid from './components/WeatherMetricsGrid';
 import HourlyForecast from './components/HourlyForecast';
+import RainRadarMap from './components/RainRadarMap';
 import WeeklyForecast from './components/WeeklyForecast';
 import WeatherSkeleton from './components/WeatherSkeleton';
 import ErrorBanner from './components/ErrorBanner';
@@ -274,7 +275,14 @@ export default function App() {
 
             <WeatherMetricsGrid current={weather.current} unit={unit} />
 
-            <HourlyForecast hourly={weather.hourly} unit={unit} />
+            <HourlyForecast
+              hourly={weather.hourly}
+              unit={unit}
+              weatherCode={weather.current.weatherCode}
+              isDay={weather.current.isDay}
+            />
+
+            <RainRadarMap city={selectedCity} weather={weather} />
 
             <WeeklyForecast
               daily={weather.daily}

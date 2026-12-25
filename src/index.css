@@ -156,7 +156,132 @@
   .animate-gradient-bg,
   .animate-orb-1,
   .animate-orb-2,
-  .skeleton-shimmer::after {
+  .skeleton-shimmer::after,
+  .city-pin-pulse {
     animation: none;
   }
+}
+
+/* Leaflet Glassmorphism Integration */
+.leaflet-glass-map {
+  background: #0f172a;
+  font-family: inherit;
+  z-index: 1;
+}
+
+.leaflet-glass-map .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(16px);
+}
+
+.leaflet-glass-map .leaflet-control-zoom a {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 16px !important;
+  transition: background 150ms ease;
+}
+
+.leaflet-glass-map .leaflet-control-zoom a:hover {
+  background: rgba(30, 41, 59, 0.9) !important;
+}
+
+.leaflet-glass-map .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.6) !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 8px;
+}
+
+.leaflet-glass-map .leaflet-control-attribution a {
+  color: rgba(125, 211, 252, 0.85) !important;
+}
+
+/* Pulsing City Marker */
+.custom-city-pin {
+  background: transparent !important;
+  border: none !important;
+  position: relative;
+}
+
+.city-pin-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.city-pin-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.6);
+  transform: translate(-50%, -50%);
+  animation: pinPulse 2s ease-out infinite;
+  z-index: 1;
+}
+
+/* Radar Timeline Slider */
+.radar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.radar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.radar-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.radar-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
 }
